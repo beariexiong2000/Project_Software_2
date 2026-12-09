@@ -1,13 +1,9 @@
-/* =========================================
-   JOURNEY TO THE WEST
-   ROYAL LUXURY THEME
-========================================= */
+/* =============================================================
+                     JOURNEY TO THE WEST
+================================================================ */
+/*======================= 1.GLOBAL SETTINGS=========================*/
 
-/* =============================================
-1. GLOBAL SETTINGS
-================================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+@import url('https://fonts.google.com/specimen/GFS+Didot');
 
 :root {
     --dark-bg: #16090b;
@@ -22,12 +18,7 @@
     --card-bg: rgba(25, 10, 13, 0.88);
     --border-gold: rgba(212, 175, 55, 0.65);
 }
-
-
-/* =============================================
-2. GENERAL SETTINGS
-================================================ */
-
+/*=======================2. GENERAL SETTINGS=========================*/
 * {
     margin: 0;
     padding: 0;
@@ -44,7 +35,7 @@ body {
     min-height: 100vh;
     width: 100%;
     color: var(--text-color);
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'GFS Didot', Georgia, serif;
     background-color: var(--dark-bg);
     background-size: cover;
     background-position: center;
@@ -53,9 +44,7 @@ body {
     line-height: 1.6;
 }
 
-/*================================================
- 3. PLAYER INFO PAGE
- ================================================= */
+/*===========================3.PLAYER INFO PAGE ============================== */
 
 body:has(#player-name) {
     background-image:
@@ -81,11 +70,105 @@ body:has(#player-name) .container {
     text-align: center;
 }
 
+/*===================================4.INDEX PAGE ===========================*/
 
+  body:has(#player-name) {
+     min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            box-sizing: border-box;
 
-/* ========================================
-            4. HOME PAGE
-======================================== */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.40),
+                    rgba(0, 0, 0, 0.60)
+                ),
+                url("/static/HTML/image/homepage.png")
+                center center / cover no-repeat fixed;
+        }
+
+        body:has(#player-name) h1 {
+            color: #e8c879;
+            font-family: 'GFS Didot', Georgia, serif;
+            font-size: clamp(28px, 5vw, 48px);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 15px #000;
+        }
+
+        body:has(#player-name) p {
+            color: #fff3d8;
+            font-size: 21px;
+            text-shadow: 0 2px 8px #000;
+        }
+
+        body:has(#player-name) label {
+            display: block;
+            color: #e8c879;
+            font-family: 'GFS Didot', Georgia, serif;
+            font-size: 17px;
+            margin-top: 15px;
+        }
+
+        body:has(#player-name) input {
+            width: 260px;
+            max-width: 85%;
+            padding: 13px 16px;
+            margin-top: 8px;
+            border: 1px solid #c9a85b;
+            border-radius: 6px;
+            background: rgba(15, 15, 15, 0.85);
+            color: white;
+            font-size: 17px;
+            outline: none;
+        }
+
+        body:has(#player-name) input:focus {
+            border-color: #f3d88b;
+            box-shadow: 0 0 12px rgba(220, 184, 105, 0.5);
+        }
+
+        body:has(#player-name) #submit-info-btn {
+            margin-top: 25px;
+            min-width: 150px;
+            padding: 13px 30px;
+            border: 1px solid #e8c879;
+            border-radius: 5px;
+            background: linear-gradient(
+                135deg,
+                #8d6c32,
+                #e8cf8c,
+                #9a773c
+            );
+            color: #17130b;
+            font-family: 'GFS Didot', Georgia, serif;
+            font-weight: bold;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        body:has(#player-name) #submit-info-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(232, 200, 121, 0.5);
+        }
+
+        body:has(#player-name) #form-error {
+            color: #ffcccc;
+            font-weight: bold;
+        }
+
+        body:has(#player-name) #form-error.hidden {
+            display: none;
+        }
+        /*==================================5. HOME PAGE ===========================*/
 
 body:has(#welcome-text) {
     position: relative;
@@ -103,8 +186,6 @@ body:has(#welcome-text) {
     background-color: #16090b;
 }
 
-/* HOME BACKGROUND IMAGE */
-
 body:has(#welcome-text) .home-background {
     position: fixed;
     inset: 0;
@@ -117,7 +198,6 @@ body:has(#welcome-text) .home-background {
     z-index: -2;
 }
 
-/* DARK OVERLAY */
 
 body:has(#welcome-text)::before {
     content: "";
@@ -132,8 +212,6 @@ body:has(#welcome-text)::before {
     z-index: -1;
 }
 
-/* HOME PAGE HEADINGS */
-
 body:has(#welcome-text) h1,
 body:has(#welcome-text) h2 {
     width: 100%;
@@ -141,7 +219,7 @@ body:has(#welcome-text) h2 {
     margin-left: auto;
     margin-right: auto;
 
-    font-family: 'Cinzel', serif;
+    font-family: 'GFS Didot', Georgia, serif;
 }
 
 body:has(#welcome-text) h1 {
@@ -165,14 +243,12 @@ body:has(#welcome-text) h2 {
         0 0 10px rgba(212, 175, 55, 0.5);
 }
 
-/* WELCOME TEXT */
+/*================================== 6. GUIDE PAGE ===========================*/
 
 body:has(#welcome-text) #welcome-text {
     text-align: center;
     color: #fff0cf;
 }
-
-/* HOME PAGE BUTTONS */
 
 body:has(#welcome-text) button {
     display: block;
@@ -195,7 +271,7 @@ body:has(#welcome-text) button {
     border: 2px solid #f3d77a;
     border-radius: 8px;
 
-    font-family: 'Cinzel', serif;
+    font-family: 'GFS Didot', Georgia, serif;
     font-size: 16px;
     font-weight: 700;
 
@@ -204,7 +280,6 @@ body:has(#welcome-text) button {
     transition: all 0.3s ease;
 }
 
-/* BUTTON HOVER */
 
 body:has(#welcome-text) button:hover {
     transform: translateY(-4px);
@@ -219,8 +294,6 @@ body:has(#welcome-text) button:hover {
         0 0 15px rgba(212, 175, 55, 0.7);
 }
 
-/* EXIT BUTTON */
-
 body:has(#welcome-text) button:last-of-type {
     position: fixed;
     right: 25px;
@@ -229,12 +302,6 @@ body:has(#welcome-text) button:last-of-type {
     width: 130px;
     margin: 0;
 }
-
-
-
-/*==================================
-    5. GUIDE PAGE
-==================================*/
 
 body:has(a[href="/home"]) {
     position: relative;
@@ -254,23 +321,17 @@ body:has(a[href="/home"]) {
     background-attachment: fixed;
 }
 
-/* MOVE GUIDE CONTENT TO RIGHT */
-
 body:has(a[href="/home"]) .container {
     max-width: 900px;
     margin-left: auto;
     margin-right: 12%;
 }
 
-/* MAIN TOPIC */
-
 body:has(a[href="/home"]) h1 {
     text-align: center;
     margin-bottom: 105px;
     color: var(--light-gold);
 }
-
-/* OTHER TEXT */
 
 body:has(a[href="/home"]) h2,
 body:has(a[href="/home"]) h3,
@@ -285,8 +346,6 @@ body:has(a[href="/home"]) p {
     margin-bottom: 22px;
     line-height: 1.8;
 }
-
-/* LINKS */
 
 body:has(a[href="/home"]) a {
     display: inline-block;
@@ -304,10 +363,7 @@ body:has(a[href="/home"]) a:hover {
     color: var(--white);
 }
 
-
-/* =========================================
-   6.PLAYER STATUS PAGE
-========================================= */
+/*================================== 7. PLAYER STATUS PAGE ===========================*/
 
 body:has(.status-background-image) {
     position: relative;
@@ -324,12 +380,10 @@ body:has(.status-background-image) {
 
     background: #e4ced1;
     color: #d5c69c;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'GFS Didot', Georgia, serif;
     text-align: center;
     overflow-x: hidden;
 }
-
-/* Background image */
 
 body:has(.status-background-image) .status-background-image {
     position: fixed;
@@ -341,16 +395,12 @@ body:has(.status-background-image) .status-background-image {
     z-index: -2;
 }
 
-/* Dark overlay */
-
 body:has(.status-background-image)::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
 }
-
-/* Heading */
 
 body:has(.status-background-image) h1 {
     width: min(700px, 90%);
@@ -360,14 +410,12 @@ body:has(.status-background-image) h1 {
     color: #e6b73e;
     background: rgba(35, 3, 8, 0.82);
     border: 1px solid #c9a34a;
-    font-family: 'Cinzel', serif;
+    font-family: 'GFS Didot', Georgia, serif;
     font-size: clamp(30px, 5vw, 45px);
     letter-spacing: 4px;
     text-align: center;
     text-shadow: 0 3px 12px #000;
 }
-
-/* Gold dividers */
 
 body:has(.status-background-image) hr {
     width: min(650px, 85%);
@@ -376,8 +424,6 @@ body:has(.status-background-image) hr {
     background: linear-gradient(to right, transparent, #d6ae55, transparent);
     margin: 15px 0;
 }
-
-/* Status information */
 
 body:has(.status-background-image) p {
     width: min(600px, 85%);
@@ -402,8 +448,6 @@ body:has(.status-background-image) p span {
     text-align: right;
 }
 
-/* Buttons */
-
 body:has(.status-background-image) button {
     display: inline-flex;
     align-items: center;
@@ -416,7 +460,7 @@ body:has(.status-background-image) button {
     color: #f5df9d;
     background: linear-gradient(135deg, #5b171d, #260b0e);
     border: 1px solid #c9a34a;
-    font-family: 'Cinzel', serif;
+    font-family: 'GFS Didot', Georgia, serif;
     font-size: 12px;
     letter-spacing: 1px;
     cursor: pointer;
@@ -430,13 +474,9 @@ body:has(.status-background-image) button:hover {
     transform: translateY(-3px);
 }
 
-/* Status container */
-
 body:has(#status-location) .container {
     max-width: 850px;
 }
-
-/* Status values */
 
 #status-location,
 #status-mentee,
@@ -446,9 +486,7 @@ body:has(#status-location) .container {
     font-weight: bold;
 }
 
-/* =========================================
-  7.  STATUS BUTTON
-========================================= */
+/*================================== 8. STATUS BUTTON ===========================*/
 .status-btn {
     position: fixed !important;
     top: 25px !important;
@@ -464,7 +502,7 @@ body:has(#status-location) .container {
     margin: 0 !important;
     padding: 12px 24px;
 
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'GFS Didot', Georgia, serif;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -498,12 +536,7 @@ body:has(#status-location) .container {
     transform: translateY(-2px);
 }
 
-/* =========================================
-   GAME RESULT PAGE
-   SINGLE SCREEN - NO DARK PANEL
-========================================= */
-
-/* PAGE BACKGROUND */
+/*================================== 9. GAME RESULT PAGE ===========================*/
 
 body:has(#ending-description) {
     position: relative;
@@ -525,11 +558,9 @@ body:has(#ending-description) {
     overflow: hidden;
 
     color: #F5E6C4;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'GFS Didot', Georgia, serif;
     text-align: center;
 }
-
-/* FULL SCREEN BACKGROUND IMAGE */
 
 body:has(#ending-description) .result-background-image {
     position: fixed;
@@ -545,14 +576,10 @@ body:has(#ending-description) .result-background-image {
     pointer-events: none;
 }
 
-/* REMOVE DARK OVERLAY */
-
 body:has(#ending-description)::before {
     content: none;
     display: none;
 }
-
-/* TRANSPARENT CONTENT - NO BLACK PANEL */
 
 body:has(#ending-description) .container {
     position: relative;
@@ -577,27 +604,23 @@ body:has(#ending-description) .container {
     overflow: hidden;
 }
 
-/* MAIN TITLE */
-
 body:has(#ending-description) h1 {
     margin: 0 0 12px;
 
     color: #420404;
 
-    font-family: 'Cinzel', serif;
+    font-family: 'GFS Didot', Georgia, serif;
     font-size: 42px;
     font-weight: 800;
     letter-spacing: 3px;
 }
-
-/* SECTION TITLES */
 
 body:has(#ending-description) h2 {
     margin: 10px 0;
 
     color: #aa7d0e;
 
-    font-family: 'Cinzel', serif;
+    font-family: 'GFS Didot', Georgia, serif;
     font-size: 22px;
     letter-spacing: 2px;
 
@@ -608,13 +631,11 @@ body:has(#ending-description) h3 {
 
     color: #100c02;
 
-    font-family: 'Cinzel', serif;
+    font-family: 'GFS Didot', Georgia, serif;
     font-size: 18px;
     letter-spacing: 1.5px;
 
 }
-
-/* ALL TEXT */
 
 body:has(#ending-description) p {
     margin: 7px 0;
@@ -626,8 +647,6 @@ body:has(#ending-description) p {
     line-height: 1.35;
 
 }
-
-/* TEAM MEMBER CARDS */
 
 body:has(#ending-description) .team-card {
     width: 100%;
@@ -649,7 +668,6 @@ body:has(#ending-description) .team-card {
     box-shadow: none;
 }
 
-/* ENDING DESCRIPTION */
 
 body:has(#ending-description) #ending-description {
     margin: 10px auto;
@@ -659,15 +677,11 @@ body:has(#ending-description) #ending-description {
     line-height: 1.4;
 }
 
-/* TRUST SCORE */
-
 body:has(#ending-description) #total-trust-percent,
 body:has(#ending-description) #total-trust-score {
     color: #e0ae3b;
     font-weight: 700;
 }
-
-/* DIVIDER */
 
 body:has(#ending-description) hr {
     width: 100%;
@@ -685,8 +699,6 @@ body:has(#ending-description) hr {
     );
 }
 
-/* BUTTON AREA */
-
 body:has(#ending-description) .result-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -698,8 +710,6 @@ body:has(#ending-description) .result-buttons {
 
     margin-top: 15px;
 }
-
-/* BUTTON DESIGN */
 
 body:has(#ending-description) .result-buttons button {
     min-width: 160px;
@@ -718,7 +728,7 @@ body:has(#ending-description) .result-buttons button {
     border: 2px solid #F1D995;
     border-radius: 9px;
 
-    font-family: 'Cinzel', serif;
+    font-family: 'GFS Didot', Georgia, serif;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -729,8 +739,6 @@ body:has(#ending-description) .result-buttons button {
 
     transition: all 0.25s ease;
 }
-
-/* BUTTON HOVER */
 
 body:has(#ending-description) .result-buttons button:hover {
     background: linear-gradient(
@@ -744,10 +752,7 @@ body:has(#ending-description) .result-buttons button:hover {
         0 9px 22px rgba(0, 0, 0, 0.7),
         0 0 18px rgba(231, 203, 130, 0.5);
 }
-
-/* =========================================
-   9. CHAPTER 1, 2 & 3 
-========================================= */
+/*================================== 10. CHAPTER PAGES 1, 2 & 3 ===========================*/
 
 body:has(#chapter1-container),
 body:has(#chapter2-container),
@@ -758,12 +763,6 @@ body:has(#chapter3-container) {
     margin: 0;
     background: #10070b;
 }
-
-/* =========================================
-   10. CHAPTER BACKGROUND VIDEOS
-========================================= */
-
-/* CHAPTER 1 VIDEO */
 
 body:has(#chapter1-container) .chapter-bg-video {
     display: none;
@@ -782,8 +781,6 @@ body:has(#chapter1-container .story-step[data-step="1"][style*="display: flex"])
     display: block;
 }
 
-/* CHAPTER 3 VIDEO */
-
 body:has(#chapter3-container) .chapter3-bg-video {
     display: none;
     position: fixed;
@@ -800,10 +797,6 @@ body:has(#chapter3-container .story-step[data-step="1"][style*="display: block"]
 body:has(#chapter3-container .story-step[data-step="1"][style*="display: flex"]) .chapter3-bg-video {
     display: block;
 }
-
-/* CHAPTER 2 VIDEO */
-
-/* CHAPTER 2 FULL SCREEN INTRO VIDEO */
 
 body:has(#chapter2-container) .story-step[data-step="1"] {
     position: relative;
@@ -839,8 +832,6 @@ body:has(#chapter2-container) .story-step[data-step="1"] .chapter2-intro-video {
     pointer-events: none;
 }
 
-/* VIDEO DARK OVERLAY */
-
 body:has(#chapter2-container) .story-step[data-step="1"]::before {
     content: "";
     position: absolute;
@@ -849,8 +840,6 @@ body:has(#chapter2-container) .story-step[data-step="1"]::before {
     z-index: 1;
     pointer-events: none;
 }
-
-/* TITLE AND START BUTTON */
 
 body:has(#chapter2-container) .story-step[data-step="1"] h2,
 body:has(#chapter2-container) .story-step[data-step="1"] .next-step-btn {
@@ -869,10 +858,7 @@ body:has(#chapter2-container) .story-step[data-step="1"] .next-step-btn {
     margin: 10px auto;
 }
 
-
-/* =========================================
-   11. MAIN CONTAINERS
-========================================= */
+/*CHAPTER CONTAINERS */
 
 body:has(#chapter1-container) #chapter1-container,
 body:has(#chapter2-container) #chapter2-container,
@@ -889,10 +875,6 @@ body:has(#chapter3-container) #chapter3-container {
     border-radius: 0;
     box-shadow: none;
 }
-
-/* =========================================
-   12. ALL STORY STEPS
-========================================= */
 
 body:has(#chapter1-container) .story-step,
 body:has(#chapter2-container) .story-step,
@@ -925,20 +907,14 @@ body:has(#chapter3-container) .story-step {
     animation: none;
 }
 
-/* ACTIVE STORY STEP */
-
 body:has(#chapter1-container) .story-step[style*="display: block"],
 body:has(#chapter1-container) .story-step[style*="display: flex"],
 body:has(#chapter2-container) .story-step[style*="display: block"],
 body:has(#chapter2-container) .story-step[style*="display: flex"],
 body:has(#chapter3-container) .story-step[style*="display: block"],
 body:has(#chapter3-container) .story-step[style*="display: flex"] {
-    display: flex !important;
+    display: flex 
 }
-
-/* =========================================
-   13. STEP 1 - VIDEO INTRO
-========================================= */
 
 body:has(#chapter1-container) .story-step[data-step="1"],
 body:has(#chapter3-container) .story-step[data-step="1"] {
@@ -950,8 +926,6 @@ body:has(#chapter3-container) .story-step[data-step="1"] {
     background-color: transparent;
     background-image: none;
 }
-
-/* VIDEO OVERLAY */
 
 body:has(#chapter1-container) .story-step[data-step="1"]::before,
 body:has(#chapter2-container) .story-step[data-step="1"]::before,
@@ -971,8 +945,6 @@ body:has(#chapter3-container) .story-step[data-step="1"]::before {
     pointer-events: none;
 }
 
-/* INTRO CONTENT */
-
 body:has(#chapter1-container) .story-step[data-step="1"] > *,
 body:has(#chapter2-container) .story-step[data-step="1"] > *,
 body:has(#chapter3-container) .story-step[data-step="1"] > * {
@@ -980,7 +952,6 @@ body:has(#chapter3-container) .story-step[data-step="1"] > * {
     z-index: 1;
 }
 
-/* INTRO HEADING */
 
 body:has(#chapter1-container) .story-step[data-step="1"] h2,
 body:has(#chapter2-container) .story-step[data-step="1"] h2,
@@ -1003,8 +974,6 @@ body:has(#chapter3-container) .story-step[data-step="1"] h2 {
         0 0 10px rgba(212, 175, 55, 0.6),
         0 0 25px rgba(212, 175, 55, 0.4);
 }
-
-/* START BUTTON */
 
 body:has(#chapter1-container) .story-step[data-step="1"] .next-step-btn,
 body:has(#chapter2-container) .story-step[data-step="1"] .next-step-btn,
@@ -1048,11 +1017,21 @@ body:has(#chapter3-container) .story-step[data-step="1"] .next-step-btn:hover {
     transform: translateY(-4px);
     box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
 }
-
-/* =========================================
-   14. CHAPTER 1 - INDIVIDUAL BACKGROUNDS
-========================================= */
-
+/*================================== 11. CHAPTER BACKGROUND IMAGES ===========================*/
+@keyframes chapterImangeZoom {
+    0% {
+        background-size: 100% 100%, 100% 100%;
+        background-position: center center;
+    }
+    50% {
+        background-size: 100% 100%, 110% 110%;
+        background-position: center 45%;
+    }
+    100% {
+        background-size: 100% 100%, 115% 115%;
+        background-position: center center;
+    }
+}
 body:has(#chapter1-container) .story-step[data-step="2"] {
     background-image:
         linear-gradient(
@@ -1060,6 +1039,8 @@ body:has(#chapter1-container) .story-step[data-step="2"] {
             rgba(15, 5, 10, 0.72)
         ),
         url("/static/HTML/image/handmountain1.png");
+    
+    animation: chapterImageZoom 18s ease-in-out infinite alternate;
 }
 
 body:has(#chapter1-container) .story-step[data-step="3"] {
@@ -1188,9 +1169,8 @@ body:has(#chapter3-container) .story-step[data-step="6b"] {
         ),
         url("/static/HTML/image/c3sandy.png");
 }
-/* =========================================
-   15. COMMON STORY HEADINGS
-========================================= */
+
+/* =========================================== COMMON STORY HEADINGS ============================== */
 
 body:has(#chapter1-container) .story-step h1,
 body:has(#chapter1-container) .story-step h2,
@@ -1232,9 +1212,7 @@ body:has(#chapter3-container) .story-step h3 {
     font-size: 26px;
 }
 
-/* =========================================
-   16. STORY TEXT
-========================================= */
+
 
 body:has(#chapter1-container) .story-step p,
 body:has(#chapter2-container) .story-step p,
@@ -1278,9 +1256,7 @@ body:has(#chapter3-container) .story-step .typewriter {
     line-height: 1.8;
 }
 
-/* =========================================
-   17. STORY IMAGES
-========================================= */
+/* ========================================= STORY TEXT ========================================== */
 
 body:has(#chapter1-container) .story-step img,
 body:has(#chapter2-container) .story-step img,
@@ -1292,9 +1268,7 @@ body:has(#chapter3-container) .story-step img {
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
 }
 
-/* =========================================
-   18. STORY BUTTONS
-========================================= */
+/*========================================= STORY BUTTONS ========================================== */
 
 body:has(#chapter1-container) .story-step button,
 body:has(#chapter2-container) .story-step button,
@@ -1353,9 +1327,7 @@ body:has(#chapter3-container) .story-step .next-step-btn {
     min-width: 160px;
 }
 
-/* =========================================
-   19. STATUS BUTTON
-========================================= */
+/* ========================================= 12. STATUS BUTTON ========================================== */
 
 body:has(#chapter1-container) .story-step .status-btn,
 body:has(#chapter2-container) .story-step .status-btn,
@@ -1391,9 +1363,7 @@ body:has(#chapter3-container) .story-step .status-btn:hover {
     color: #260d12;
 }
 
-/* =========================================
-   20. STEP 4 - CHOICES
-========================================= */
+/* =========================================13. CHOICE BUTTONS ========================================== */
 
 body:has(#chapter1-container) .story-step[data-step="4"] p,
 body:has(#chapter2-container) .story-step[data-step="4"] p,
@@ -1403,17 +1373,14 @@ body:has(#chapter3-container) .story-step[data-step="4"] p {
     font-size: 26px;
     color: #ffe4a0;
     border-color: rgba(212, 175, 55, 0.65);
+    margin-top: 180px;
 }
 
 body:has(#chapter1-container) .story-step[data-step="4"] .next-step-btn,
 body:has(#chapter2-container) .story-step[data-step="4"] .next-step-btn,
 body:has(#chapter3-container) .story-step[data-step="4"] .next-step-btn {
-    min-width: 170px;
+    min-width: 250px;
 }
-
-/* =========================================
-   21. STEP 5
-========================================= */
 
 body:has(#chapter1-container) .story-step[data-step="5"] p,
 body:has(#chapter2-container) .story-step[data-step="5"] p,
@@ -1429,10 +1396,6 @@ body:has(#chapter2-container) .story-step[data-step="5"] .next-step-btn,
 body:has(#chapter3-container) .story-step[data-step="5"] .next-step-btn {
     min-width: 190px;
 }
-
-/* =========================================
-   22. STEP 6A
-========================================= */
 
 body:has(#chapter1-container) .story-step[data-step="6a"] p,
 body:has(#chapter2-container) .story-step[data-step="6a"] p,
@@ -1452,10 +1415,6 @@ body:has(#chapter2-container) .story-step[data-step="6a"] .next-step-btn,
 body:has(#chapter3-container) .story-step[data-step="6a"] .next-step-btn {
     min-width: 180px;
 }
-
-/* =========================================
-   23. STEP 6B - DIALOGUE
-========================================= */
 
 body:has(#chapter1-container) .story-step[data-step="6b"] p,
 body:has(#chapter2-container) .story-step[data-step="6b"] p,
@@ -1501,10 +1460,7 @@ body:has(#chapter3-container) .story-step[data-step="6b"] .next-step-btn:hover {
     background: linear-gradient(135deg, #110104, #ddac26);
     border-color: #f5d477;
 }
-
-/* =========================================
-   24. ENDING BACKGROUND
-========================================= */
+/* ========================================= 14. ENDING PAGE ========================================== */
 
 body:has(#chapter1-container) .story-step[data-step^="7"],
 body:has(#chapter2-container) .story-step[data-step^="7"],
@@ -1520,8 +1476,6 @@ body:has(#chapter3-container) .story-step[data-step^="7"] {
     background-size: cover;
 }
 
-/* ENDING HEADING */
-
 body:has(#chapter1-container) .story-step[data-step^="7"] h2,
 body:has(#chapter2-container) .story-step[data-step^="7"] h2,
 body:has(#chapter3-container) .story-step[data-step^="7"] h2 {
@@ -1533,8 +1487,6 @@ body:has(#chapter3-container) .story-step[data-step^="7"] h2 {
         0 0 15px rgba(212, 175, 55, 0.65),
         0 0 30px rgba(212, 175, 55, 0.25);
 }
-
-/* ENDING TEXT */
 
 body:has(#chapter1-container) .story-step[data-step^="7"] p,
 body:has(#chapter2-container) .story-step[data-step^="7"] p,
@@ -1600,9 +1552,7 @@ body:has(#chapter3-container) .story-step[data-step^="7"] button:hover {
     box-shadow: 0 0 30px rgba(212, 175, 55, 0.75);
 }
 
-/* =========================================
-   25. INLINE VIDEOS
-========================================= */
+/* ========================================= 15. CHAPTER INLINE VIDEOS ========================================== */
 
 .chapter-background-video,
 .story-video {
@@ -1617,10 +1567,7 @@ body:has(#chapter3-container) .story-step[data-step^="7"] button:hover {
 
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
 }
-
-/* =========================================
-   26. HIDE CHAPTER VIDEOS ON OTHER PAGES
-========================================= */
+/*HIDE CHAPTER BACKGROUND VIDEOS WHEN NOT IN CHAPTER PAGES*/
 
 body:not(:has(#chapter1-container)) .chapter-bg-video {
     display: none !important;
