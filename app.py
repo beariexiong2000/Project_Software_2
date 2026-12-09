@@ -15,7 +15,7 @@ app = Flask(__name__)
 
 # 1.2 link the folder to the location & set paths to files
 BASE_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = BASE_DIR.parent
+PROJECT_DIR = BASE_DIR
 html_dir = PROJECT_DIR / "static" / "html"
 save_file = BASE_DIR / "savegame.json"
 
