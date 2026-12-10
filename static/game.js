@@ -439,51 +439,78 @@ document.addEventListener("click", function(event){
 })
 
 
+// Background Music (BGM)
 (function initGameBGM() {
-  const BGM_SRC = "/static/audio/bgm.mp3";
-  const DEFAULT_VOLUME = 0.25; 
-  const path = window.location.pathname;
 
-  
-  if (path === "/" || path.endsWith("index.html")) {
-    sessionStorage.removeItem("bgm_playing");
-    sessionStorage.removeItem("bgm_time");
-    return;
-  }
+    const BGM_SRC = "/static/audio/bgm.mp3";
+    const DEFAULT_VOLUME = 0.25;
+    const path = window.location.pathname;
 
-  const bgm = new Audio(BGM_SRC);
-  bgm.loop = true;
-  bgm.volume = DEFAULT_VOLUME;
+    const isHomePage = path === "/" || path.endsWith("index.html");
 
- 
-  const savedTime = parseFloat(sessionStorage.getItem("bgm_time") || "0");
-  if (!isNaN(savedTime) && savedTime > 0) {
-    bgm.currentTime = savedTime;
-  }
-
-  setInterval(() => {
-    if (!bgm.paused) {
-      sessionStorage.setItem("bgm_time", String(bgm.currentTime));
+    // Reset music when entering the home page
+    if (isHomePage) {
+        sessionStorage.removeItem("bgm_playing");
+        sessionStorage.removeItem("bgm_time");
     }
-  }, 500);
 
-  function startBGM() {
-    sessionStorage.setItem("bgm_playing", "true");
-    bgm.play().catch(() => {
-      document.addEventListener("click", () => bgm.play(), { once: true });
-    });
-  }
+    // Create background audio
+    const bgm = new Audio(BGM_SRC);
+    bgm.loop = true;
+    bgm.volume = DEFAULT_VOLUME;
 
+    // Restore previous playback position
+    const savedTime = parseFloat(
+        sessionStorage.getItem("bgm_time") || "0"
+    );
 
-  if (sessionStorage.getItem("bgm_playing") === "true") {
-    startBGM();
-  }
-
-  
-  document.addEventListener("DOMContentLoaded", () => {
-    const startBtn = document.getElementById("start-game-btn");
-    if (startBtn) {
-      startBtn.addEventListener("click", startBGM);
+    if (!isNaN(savedTime) && savedTime > 0) {
+        bgm.currentTime = savedTime;
     }
-  });
+
+    // Save playback position
+    function saveBGMTime() {
+        if (!bgm.paused) {
+            sessionStorage.setItem(
+                "bgm_time",
+                String(bgm.currentTime)
+            );
+        }
+    }
+
+    setInterval(saveBGMTime, 500);
+
+    window.addEventListener("pagehide", saveBGMTime);
+
+    // Start playing music
+    function startBGM() {
+        sessionStorage.setItem("bgm_playing", "true");
+
+        bgm.play().catch(() => {
+            document.addEventListener("click", () => {
+                bgm.play().catch(console.warn);
+            }, { once: true });
+        });
+    }
+
+    // Resume music on other game pages
+    if (sessionStorage.getItem("bgm_playing") === "true") {
+        startBGM();
+    }
+
+    // Connect music to the Start Game button
+    function bindStartButton() {
+        const startBtn = document.getElementById("start-game-btn");
+
+        if (startBtn) {
+            startBtn.addEventListener("click", startBGM);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindStartButton);
+    } else {
+        bindStartButton();
+    }
+
 })();
