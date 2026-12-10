@@ -437,3 +437,53 @@ document.addEventListener("click", function(event){
     window.location.href = "/home";
   }
 })
+
+
+(function initGameBGM() {
+  const BGM_SRC = "/static/audio/bgm.mp3";
+  const DEFAULT_VOLUME = 0.25; 
+  const path = window.location.pathname;
+
+  
+  if (path === "/" || path.endsWith("index.html")) {
+    sessionStorage.removeItem("bgm_playing");
+    sessionStorage.removeItem("bgm_time");
+    return;
+  }
+
+  const bgm = new Audio(BGM_SRC);
+  bgm.loop = true;
+  bgm.volume = DEFAULT_VOLUME;
+
+ 
+  const savedTime = parseFloat(sessionStorage.getItem("bgm_time") || "0");
+  if (!isNaN(savedTime) && savedTime > 0) {
+    bgm.currentTime = savedTime;
+  }
+
+  setInterval(() => {
+    if (!bgm.paused) {
+      sessionStorage.setItem("bgm_time", String(bgm.currentTime));
+    }
+  }, 500);
+
+  function startBGM() {
+    sessionStorage.setItem("bgm_playing", "true");
+    bgm.play().catch(() => {
+      document.addEventListener("click", () => bgm.play(), { once: true });
+    });
+  }
+
+
+  if (sessionStorage.getItem("bgm_playing") === "true") {
+    startBGM();
+  }
+
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    const startBtn = document.getElementById("start-game-btn");
+    if (startBtn) {
+      startBtn.addEventListener("click", startBGM);
+    }
+  });
+})();

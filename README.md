@@ -106,9 +106,9 @@ http://127.0.0.1:5000
 
 | Chapter | Location | Character | Item |
 | --- | --- | --- | --- |
-| 1 | Five Elements Mountain | Sun Wukong (Monkey King) | Peach |
-| 2 | Gao Village | Zhu Bajie (Pigsy) | Steamed Bun |
-| 3 | Flowing Sands River | Sha Wujing (Sandy) | Skull Necklace |
+| 1 | Hand Mountain | Wukong (Monkey King) | Peach |
+| 2 | Gao Village | Bajay (Pigsy) | Steamed Bun |
+| 3 | Flowing Sands River | Sandy | Skull Necklace |
 
 ## Limitations & Roadmap
 
