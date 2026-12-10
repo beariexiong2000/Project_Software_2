@@ -1,9 +1,9 @@
 /* =============================================================
                      JOURNEY TO THE WEST
 ================================================================ */
-/*======================= 1.GLOBAL SETTINGS=========================*/
+/*=========================== 1.GLOBAL SETTINGS=========================*/
 
-@import url('https://fonts.google.com/specimen/GFS+Didot');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=GFS+Didot&display=swap');
 
 :root {
     --dark-bg: #16090b;
@@ -18,7 +18,7 @@
     --card-bg: rgba(25, 10, 13, 0.88);
     --border-gold: rgba(212, 175, 55, 0.65);
 }
-/*=======================2. GENERAL SETTINGS=========================*/
+/*===========================2. GENERAL SETTINGS=========================*/
 * {
     margin: 0;
     padding: 0;
@@ -44,7 +44,7 @@ body {
     line-height: 1.6;
 }
 
-/*===========================3.PLAYER INFO PAGE ============================== */
+/*==============================3.PLAYER INFO PAGE ============================== */
 
 body:has(#player-name) {
     background-image:
@@ -52,7 +52,7 @@ body:has(#player-name) {
             rgba(13, 7, 9, 0.30),
             rgba(25, 7, 10, 0.45)
         ),
-        url("/static/HTML/image/playerstatus.jpg");
+        url("./image/playerstatus.jpg");
 
     background-size: cover;
     background-position: center;
@@ -90,7 +90,7 @@ body:has(#player-name) .container {
                     rgba(0, 0, 0, 0.40),
                     rgba(0, 0, 0, 0.60)
                 ),
-                url("/static/HTML/image/homepage.png")
+                url("./image/homepage.png")
                 center center / cover no-repeat fixed;
         }
 
@@ -168,7 +168,8 @@ body:has(#player-name) .container {
         body:has(#player-name) #form-error.hidden {
             display: none;
         }
-        /*==================================5. HOME PAGE ===========================*/
+
+/*==================================5. HOME PAGE ===========================*/
 
 body:has(#welcome-text) {
     position: relative;
@@ -243,7 +244,10 @@ body:has(#welcome-text) h2 {
         0 0 10px rgba(212, 175, 55, 0.5);
 }
 
+
 /*================================== 6. GUIDE PAGE ===========================*/
+
+/* WELCOME PAGE */
 
 body:has(#welcome-text) #welcome-text {
     text-align: center;
@@ -252,10 +256,8 @@ body:has(#welcome-text) #welcome-text {
 
 body:has(#welcome-text) button {
     display: block;
-
     width: 300px;
     max-width: 90%;
-
     margin: 15px auto;
     padding: 14px 25px;
 
@@ -267,19 +269,16 @@ body:has(#welcome-text) button {
     );
 
     color: #16090b;
-
     border: 2px solid #f3d77a;
     border-radius: 8px;
 
     font-family: 'GFS Didot', Georgia, serif;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 700;
 
     cursor: pointer;
-
     transition: all 0.3s ease;
 }
-
 
 body:has(#welcome-text) button:hover {
     transform: translateY(-4px);
@@ -290,30 +289,38 @@ body:has(#welcome-text) button:hover {
         #fff0b3
     );
 
-    box-shadow:
-        0 0 15px rgba(212, 175, 55, 0.7);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
 }
 
 body:has(#welcome-text) button:last-of-type {
     position: fixed;
     right: 25px;
     bottom: 20px;
-
     width: 130px;
     margin: 0;
 }
+
+/* GUIDE PAGE BACKGROUND */
 
 body:has(a[href="/home"]) {
     position: relative;
     min-height: 100vh;
     isolation: isolate;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 22px;
+    align-content: start;
+
+    padding: 35px 4%;
 
     background-image:
         linear-gradient(
             rgba(14, 12, 12, 0.35),
             rgba(22, 20, 20, 0.6)
         ),
-        url("/static/HTML/image/guide.jpg");
+        url("./image/guide.jpg");
 
     background-position: center center;
     background-size: cover;
@@ -321,40 +328,173 @@ body:has(a[href="/home"]) {
     background-attachment: fixed;
 }
 
-body:has(a[href="/home"]) .container {
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: 12%;
-}
+/* GUIDE TITLE */
 
-body:has(a[href="/home"]) h1 {
+body:has(a[href="/home"]) h2 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
     text-align: center;
-    margin-bottom: 105px;
     color: var(--light-gold);
+    margin: 20px 0 45px;
+    font-family: 'GFS Didot', Georgia, serif;
+    font-size: clamp(40px, 5vw, 48px);
 }
 
-body:has(a[href="/home"]) h2,
-body:has(a[href="/home"]) h3,
-body:has(a[href="/home"]) p {
-    text-align: left; 
-    margin-left: 0;
-    margin-right: 15px;
+/* AGE REMINDER BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 2;
 }
 
+/* NAVIGATION BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* CHAPTERS BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(3) {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* ALL BOX HEADINGS */
+
+body:has(a[href="/home"]) h3 {
+    box-sizing: border-box;
+    height: 100px;
+    min-height: 100px;
+
+    margin: 0;
+    padding: 25px 15px 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: #c6a53a;
+
+    background: rgba(0, 0, 0, 0.40);
+
+    border: 2px solid rgba(212, 175, 55, 0.75);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+
+    transition: all 0.4s ease;
+}
+
+/* AGE REMINDER TEXT */
+
+body:has(a[href="/home"]) h3:nth-of-type(1) + p {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+/* NAVIGATION TEXT */
+
+body:has(a[href="/home"]) h3:nth-of-type(2) + p {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+/* CHAPTERS FIRST PARAGRAPH */
+
+body:has(a[href="/home"]) h3:nth-of-type(3) + p {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+/* CHAPTERS SECOND PARAGRAPH */
+
+body:has(a[href="/home"]) h3:nth-of-type(3) + p + p {
+    grid-column: 3;
+    grid-row: 4;
+}
+
+/* ALL BOX PARAGRAPHS */
+
 body:has(a[href="/home"]) p {
-    padding-left: 15px;
-    margin-bottom: 22px;
+    box-sizing: border-box;
+
+    margin: 0;
+    min-height: 150px;
+    padding: 15px 20px;
+
+    text-align: center;
+    color: #fff0cf;
     line-height: 1.8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(31, 14, 18, 0.40);
+
+    border-left: 2px solid rgba(212, 175, 55, 0.75);
+    border-right: 2px solid rgba(212, 175, 55, 0.75);
+
+    transition: all 0.4s ease;
 }
+
+/* BOTTOM OF FIRST BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(1) + p {
+    border-bottom: 2px solid rgba(212, 175, 55, 0.75);
+    border-radius: 0 0 12px 12px;
+}
+
+/* BOTTOM OF SECOND BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(2) + p {
+    border-bottom: 2px solid rgba(212, 175, 55, 0.75);
+    border-radius: 0 0 12px 12px;
+}
+
+/* BOTTOM OF THIRD BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(3) + p + p {
+    border-bottom: 2px solid rgba(212, 175, 55, 0.75);
+    border-radius: 0 0 12px 12px;
+}
+
+/* BOX HOVER EFFECT */
+
+body:has(a[href="/home"]) h3:hover {
+    background: rgba(120, 75, 30, 0.55);
+    border-color: #f3d77a;
+}
+
+body:has(a[href="/home"]) p:hover {
+    background: rgba(114, 103, 93, 0.55);
+    border-color: #f3d77a;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* BACK TO HOME BUTTON */
 
 body:has(a[href="/home"]) a {
+    grid-column: 1 / -1;
+    grid-row: 5;
+
+    justify-self: center;
+    align-self: start;
+
     display: inline-block;
+
     color: var(--light-gold);
     font-weight: bold;
     text-decoration: none;
+
     padding: 10px 18px;
+
     border: 1px solid var(--gold);
     border-radius: 8px;
+
     transition: 0.3s ease;
 }
 
@@ -562,6 +702,8 @@ body:has(#ending-description) {
     text-align: center;
 }
 
+/* BACKGROUND IMAGE */
+
 body:has(#ending-description) .result-background-image {
     position: fixed;
     inset: 0;
@@ -580,6 +722,8 @@ body:has(#ending-description)::before {
     content: none;
     display: none;
 }
+
+/* MAIN CONTAINER */
 
 body:has(#ending-description) .container {
     position: relative;
@@ -604,6 +748,8 @@ body:has(#ending-description) .container {
     overflow: hidden;
 }
 
+/* MAIN TITLE */
+
 body:has(#ending-description) h1 {
     margin: 0 0 12px;
 
@@ -615,6 +761,8 @@ body:has(#ending-description) h1 {
     letter-spacing: 3px;
 }
 
+/* SECTION HEADINGS */
+
 body:has(#ending-description) h2 {
     margin: 10px 0;
 
@@ -623,8 +771,9 @@ body:has(#ending-description) h2 {
     font-family: 'GFS Didot', Georgia, serif;
     font-size: 22px;
     letter-spacing: 2px;
-
 }
+
+/* SUB HEADINGS */
 
 body:has(#ending-description) h3 {
     margin: 10px 0;
@@ -634,8 +783,9 @@ body:has(#ending-description) h3 {
     font-family: 'GFS Didot', Georgia, serif;
     font-size: 18px;
     letter-spacing: 1.5px;
-
 }
+
+/* GENERAL PARAGRAPHS */
 
 body:has(#ending-description) p {
     margin: 7px 0;
@@ -643,10 +793,11 @@ body:has(#ending-description) p {
     color: #480808;
 
     font-size: 32px;
-    font-weight:bold;
+    font-weight: bold;
     line-height: 1.35;
-
 }
+
+/* TEAM CARDS */
 
 body:has(#ending-description) .team-card {
     width: 100%;
@@ -664,10 +815,10 @@ body:has(#ending-description) .team-card {
     color: #000000;
     font-size: 18px;
 
-
     box-shadow: none;
 }
 
+/* ENDING DESCRIPTION */
 
 body:has(#ending-description) #ending-description {
     margin: 10px auto;
@@ -677,11 +828,67 @@ body:has(#ending-description) #ending-description {
     line-height: 1.4;
 }
 
+/* TOTAL TRUST SCORE HEADING */
+
+body:has(#ending-description) h3 {
+    margin: 10px 0;
+
+    color: #100c02;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+}
+
+/* TWO TRUST SCORE BOXES - HORIZONTAL */
+
+body:has(#ending-description) h3 + p,
+body:has(#ending-description) h3 + p + p {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 220px;
+    height: 65px;
+
+    box-sizing: border-box;
+
+    margin: 8px;
+    padding: 12px 20px;
+
+    background: rgba(55, 45, 42, 0.3);
+
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    border-radius: 12px;
+
+    color: #480808;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+}
+
+/* TRUST BOX HOVER */
+
+body:has(#ending-description) h3 + p:hover,
+body:has(#ending-description) h3 + p + p:hover {
+    background: rgba(120, 75, 30, 0.65);
+
+    border-color: #f3d77a;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* TRUST NUMBERS */
+
 body:has(#ending-description) #total-trust-percent,
 body:has(#ending-description) #total-trust-score {
     color: #e0ae3b;
     font-weight: 700;
 }
+
+/* HORIZONTAL DIVIDERS */
 
 body:has(#ending-description) hr {
     width: 100%;
@@ -699,6 +906,8 @@ body:has(#ending-description) hr {
     );
 }
 
+/* RESULT BUTTONS */
+
 body:has(#ending-description) .result-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -710,6 +919,8 @@ body:has(#ending-description) .result-buttons {
 
     margin-top: 15px;
 }
+
+/* BUTTON DESIGN */
 
 body:has(#ending-description) .result-buttons button {
     min-width: 160px;
@@ -740,6 +951,8 @@ body:has(#ending-description) .result-buttons button {
     transition: all 0.25s ease;
 }
 
+/* BUTTON HOVER */
+
 body:has(#ending-description) .result-buttons button:hover {
     background: linear-gradient(
         135deg,
@@ -752,6 +965,44 @@ body:has(#ending-description) .result-buttons button:hover {
         0 9px 22px rgba(0, 0, 0, 0.7),
         0 0 18px rgba(231, 203, 130, 0.5);
 }
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    body:has(#ending-description) {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    body:has(#ending-description) .container {
+        padding: 10px;
+        overflow: visible;
+    }
+
+    body:has(#ending-description) h1 {
+        font-size: 32px;
+    }
+
+    body:has(#ending-description) h3 + p,
+    body:has(#ending-description) h3 + p + p {
+        width: 42%;
+        margin: 5px 2%;
+        padding: 10px 5px;
+        font-size: 18px;
+    }
+
+    body:has(#ending-description) .result-buttons {
+        gap: 8px;
+    }
+
+    body:has(#ending-description) .result-buttons button {
+        min-width: 130px;
+    }
+}
+
 /*================================== 10. CHAPTER PAGES 1, 2 & 3 ===========================*/
 
 body:has(#chapter1-container),
@@ -767,20 +1018,40 @@ body:has(#chapter3-container) {
 body:has(#chapter1-container) .chapter-bg-video {
     display: none;
     position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
     object-fit: cover;
     object-position: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     z-index: 0;
     pointer-events: none;
 }
-
-body:has(#chapter1-container .story-step[data-step="1"][style*="display: block"]) .chapter-bg-video,
-body:has(#chapter1-container .story-step[data-step="1"][style*="display: flex"]) .chapter-bg-video {
-    display: block;
+/* CHAPTER 1 VIDEO */
+body:has(#chapter1-container) .chapter-bg-video {
+    display: none !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    z-index: 0 !important;
 }
 
+/* SHOW VIDEO ONLY ON STEP 1 */
+body:has(#chapter1-container .story-step[data-step="1"][style*="display: block"]) .chapter-bg-video {
+    display: block !important;
+}
 body:has(#chapter3-container) .chapter3-bg-video {
     display: none;
     position: fixed;
@@ -852,9 +1123,9 @@ body:has(#chapter2-container) .story-step[data-step="1"] h2 {
 }
 
 body:has(#chapter2-container) .story-step[data-step="1"] .next-step-btn {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+    display: block;
+    visibility: visible;
+    opacity: 1;
     margin: 10px auto;
 }
 
@@ -897,14 +1168,14 @@ body:has(#chapter3-container) .story-step {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-attachment: scroll;
 
     border: none;
     border-radius: 0;
     box-shadow: none;
 
     overflow: hidden;
-    animation: none;
+    isolation: isolate;
 }
 
 body:has(#chapter1-container) .story-step[style*="display: block"],
@@ -1018,7 +1289,7 @@ body:has(#chapter3-container) .story-step[data-step="1"] .next-step-btn:hover {
     box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
 }
 /*================================== 11. CHAPTER BACKGROUND IMAGES ===========================*/
-@keyframes chapterImangeZoom {
+@keyframes chapterImageZoom {
     0% {
         background-size: 100% 100%, 100% 100%;
         background-position: center center;
@@ -1032,13 +1303,53 @@ body:has(#chapter3-container) .story-step[data-step="1"] .next-step-btn:hover {
         background-position: center center;
     }
 }
+@keyframes chapterClouds {
+    0% {
+        background-position: -120% 50%, 120% 65%;
+        opacity: 0.25;
+    }
+    50% {
+        background-position: 0% 45%, 0% 55%;
+        opacity: 0.55;
+    }
+    100% {
+        background-position: 120% 50%, -120% 65%;
+        opacity: 0.3;
+    }
+}
+ /* Chapter 1 */
+body:has(#chapter1-container) .story-step[data-step="2"]::after,
+body:has(#chapter1-container) .story-step[data-step="4"]::after,
+body:has(#chapter1-container) .story-step[data-step="6"]::after,
+
+/* Chapter 2 */
+body:has(#chapter2-container) .story-step[data-step="2"]::after,
+
+/* Chapter 3 */
+body:has(#chapter3-container) .story-step[data-step="2"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+
+    background-image:
+        radial-gradient(ellipse at center, rgba(220, 225, 230, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse at center, rgba(235, 235, 240, 0.18) 0%, transparent 70%);
+
+    background-size: 65% 45%, 75% 55%;
+    background-repeat: no-repeat;
+    background-position: -120% 50%, 120% 65%;
+
+    animation: chapterClouds 35s linear infinite;
+}
 body:has(#chapter1-container) .story-step[data-step="2"] {
     background-image:
         linear-gradient(
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/handmountain1.png");
+        url("./image/handmountain1.png");
     
     animation: chapterImageZoom 18s ease-in-out infinite alternate;
 }
@@ -1049,7 +1360,7 @@ body:has(#chapter1-container) .story-step[data-step="3"] {
             rgba(10, 5, 9, 0.38),
             rgba(15, 5, 10, 0.75)
         ),
-        url("/static/HTML/image/godd.png");
+        url("./image/godd.png");
 }
 
 body:has(#chapter1-container) .story-step[data-step="4"] {
@@ -1058,7 +1369,7 @@ body:has(#chapter1-container) .story-step[data-step="4"] {
             rgba(10, 5, 9, 0.32),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/peachh.png");
+        url("./image/peachh.png");
 }
 
 body:has(#chapter1-container) .story-step[data-step="5"] {
@@ -1067,7 +1378,7 @@ body:has(#chapter1-container) .story-step[data-step="5"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.75)
         ),
-        url("/static/HTML/image/trapped%20monkey.png");
+        url("./image/trapped%20monkey.png");
 }
 
 body:has(#chapter1-container) .story-step[data-step="6a"] {
@@ -1076,7 +1387,7 @@ body:has(#chapter1-container) .story-step[data-step="6a"] {
             rgba(10, 5, 9, 0.38),
             rgba(15, 5, 10, 0.76)
         ),
-        url("/static/HTML/image/angry%20monkey.png");
+        url("./image/angry%20monkey.png");
 }
 
 body:has(#chapter1-container) .story-step[data-step="6b"] {
@@ -1085,7 +1396,7 @@ body:has(#chapter1-container) .story-step[data-step="6b"] {
             rgba(10, 5, 9, 0.45),
             rgba(15, 5, 10, 0.82)
         ),
-        url("/static/HTML/image/dialogwukong.png");
+        url("./image/dialogwukong.png");
 }
 
 body:has(#chapter2-container) .story-step[data-step="2"] {
@@ -1094,7 +1405,7 @@ body:has(#chapter2-container) .story-step[data-step="2"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/gao.png");
+        url("./image/gao.png");
 }
 
 body:has(#chapter2-container) .story-step[data-step="4"] {
@@ -1103,7 +1414,7 @@ body:has(#chapter2-container) .story-step[data-step="4"] {
             rgba(10, 5, 9, 0.32),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/steaming_bun.png");
+        url("./image/steaming_bun.png");
 }
 body:has(#chapter2-container) .story-step[data-step="5"] {
     background-image:
@@ -1111,7 +1422,7 @@ body:has(#chapter2-container) .story-step[data-step="5"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.75)
         ),
-        url("/static/HTML/image/meet_bajay.png");
+        url("./image/meet_bajay.png");
 }
 body:has(#chapter2-container) .story-step[data-step="6a"] {
     background-image:
@@ -1119,7 +1430,7 @@ body:has(#chapter2-container) .story-step[data-step="6a"] {
             rgba(10, 5, 9, 0.38),
             rgba(15, 5, 10, 0.76)
         ),
-        url("/static/HTML/image/angry%20bajay.png");
+        url("./image/angry%20bajay.png");
 }
 body:has(#chapter2-container) .story-step[data-step="6b"] {
     background-image:
@@ -1127,7 +1438,7 @@ body:has(#chapter2-container) .story-step[data-step="6b"] {
             rgba(10, 5, 9, 0.45),
             rgba(15, 5, 10, 0.82)
         ),
-        url("/static/HTML/image/bajayyyy.png");
+        url("./image/bajayyyy.png");
 }
 body:has(#chapter3-container) .story-step[data-step="2"] {
     background-image:
@@ -1135,7 +1446,7 @@ body:has(#chapter3-container) .story-step[data-step="2"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/flowing_sand_river.png");
+        url("./image/flowing_sand_river.png");
 }
 body:has(#chapter3-container) .story-step[data-step="4"] {
     background-image:
@@ -1143,7 +1454,7 @@ body:has(#chapter3-container) .story-step[data-step="4"] {
             rgba(10, 5, 9, 0.32),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/c3item.png");
+        url("./image/c3item.png");
 }
 body:has(#chapter3-container) .story-step[data-step="5"] {
     background-image:
@@ -1151,7 +1462,7 @@ body:has(#chapter3-container) .story-step[data-step="5"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.75)
         ),
-        url("/static/HTML/image/sandytalk.png");
+        url("./image/sandytalk.png");
 }
 body:has(#chapter3-container) .story-step[data-step="6a"] {
     background-image:
@@ -1159,7 +1470,7 @@ body:has(#chapter3-container) .story-step[data-step="6a"] {
             rgba(10, 5, 9, 0.38),
             rgba(15, 5, 10, 0.76)
         ),
-        url("/Static/HTML/image/angrysandy.png");
+        url("./image/angrysandy.png");
 }
 body:has(#chapter3-container) .story-step[data-step="6b"] {
     background-image:
@@ -1167,7 +1478,7 @@ body:has(#chapter3-container) .story-step[data-step="6b"] {
             rgba(10, 5, 9, 0.45),
             rgba(15, 5, 10, 0.82)
         ),
-        url("/static/HTML/image/c3sandy.png");
+        url("./image/c3sandy.png");
 }
 
 /* =========================================== COMMON STORY HEADINGS ============================== */
@@ -1470,7 +1781,7 @@ body:has(#chapter3-container) .story-step[data-step^="7"] {
             rgba(12, 4, 9, 0.58),
             rgba(15, 5, 10, 0.84)
         ),
-        url("/static/HTML/image/background.png");
+        url("./image/background.png");
 
     background-position: center;
     background-size: cover;
