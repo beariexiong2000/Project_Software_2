@@ -440,7 +440,7 @@ document.addEventListener("click", function(event){
 
 
 // Background Music (BGM)
-(function initGameBGM() {
+;(function initGameBGM() {
 
     const BGM_SRC = "/static/audio/bgm.mp3";
     const DEFAULT_VOLUME = 0.25;
