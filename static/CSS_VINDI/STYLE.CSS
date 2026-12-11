@@ -1,9 +1,9 @@
 /* =============================================================
                      JOURNEY TO THE WEST
 ================================================================ */
-/*======================= 1.GLOBAL SETTINGS=========================*/
+/*=========================== 1.GLOBAL SETTINGS=========================*/
 
-@import url('https://fonts.google.com/specimen/GFS+Didot');
+@import url('https://fonts.google.com/specimen/Lora');
 
 :root {
     --dark-bg: #16090b;
@@ -18,7 +18,7 @@
     --card-bg: rgba(25, 10, 13, 0.88);
     --border-gold: rgba(212, 175, 55, 0.65);
 }
-/*=======================2. GENERAL SETTINGS=========================*/
+/*===========================2. GENERAL SETTINGS=========================*/
 * {
     margin: 0;
     padding: 0;
@@ -35,7 +35,7 @@ body {
     min-height: 100vh;
     width: 100%;
     color: var(--text-color);
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     background-color: var(--dark-bg);
     background-size: cover;
     background-position: center;
@@ -44,7 +44,7 @@ body {
     line-height: 1.6;
 }
 
-/*===========================3.PLAYER INFO PAGE ============================== */
+/*==============================3.PLAYER INFO PAGE ============================== */
 
 body:has(#player-name) {
     background-image:
@@ -52,7 +52,7 @@ body:has(#player-name) {
             rgba(13, 7, 9, 0.30),
             rgba(25, 7, 10, 0.45)
         ),
-        url("/static/HTML/image/playerstatus.jpg");
+        url("./image/playerstatus.jpg");
 
     background-size: cover;
     background-position: center;
@@ -90,13 +90,13 @@ body:has(#player-name) .container {
                     rgba(0, 0, 0, 0.40),
                     rgba(0, 0, 0, 0.60)
                 ),
-                url("/static/HTML/image/homepage.png")
+                url("./image/homepage.png")
                 center center / cover no-repeat fixed;
         }
 
         body:has(#player-name) h1 {
             color: #e8c879;
-            font-family: 'GFS Didot', Georgia, serif;
+            font-family: 'Lora', Georgia, serif;
             font-size: clamp(28px, 5vw, 48px);
             letter-spacing: 3px;
             margin-bottom: 20px;
@@ -112,7 +112,7 @@ body:has(#player-name) .container {
         body:has(#player-name) label {
             display: block;
             color: #e8c879;
-            font-family: 'GFS Didot', Georgia, serif;
+            font-family: 'Lora', Georgia, serif;
             font-size: 17px;
             margin-top: 15px;
         }
@@ -148,7 +148,7 @@ body:has(#player-name) .container {
                 #9a773c
             );
             color: #17130b;
-            font-family: 'GFS Didot', Georgia, serif;
+            font-family: 'Lora', Georgia, serif;
             font-weight: bold;
             font-size: 17px;
             cursor: pointer;
@@ -168,7 +168,8 @@ body:has(#player-name) .container {
         body:has(#player-name) #form-error.hidden {
             display: none;
         }
-        /*==================================5. HOME PAGE ===========================*/
+
+/*==================================5. HOME PAGE ===========================*/
 
 body:has(#welcome-text) {
     position: relative;
@@ -184,6 +185,7 @@ body:has(#welcome-text) {
 
     isolation: isolate;
     background-color: #16090b;
+    background-image: url("./image/mainpicture.png");
 }
 
 body:has(#welcome-text) .home-background {
@@ -219,7 +221,7 @@ body:has(#welcome-text) h2 {
     margin-left: auto;
     margin-right: auto;
 
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
 }
 
 body:has(#welcome-text) h1 {
@@ -243,7 +245,10 @@ body:has(#welcome-text) h2 {
         0 0 10px rgba(212, 175, 55, 0.5);
 }
 
+
 /*================================== 6. GUIDE PAGE ===========================*/
+
+/* WELCOME PAGE */
 
 body:has(#welcome-text) #welcome-text {
     text-align: center;
@@ -252,10 +257,8 @@ body:has(#welcome-text) #welcome-text {
 
 body:has(#welcome-text) button {
     display: block;
-
     width: 300px;
     max-width: 90%;
-
     margin: 15px auto;
     padding: 14px 25px;
 
@@ -267,19 +270,16 @@ body:has(#welcome-text) button {
     );
 
     color: #16090b;
-
     border: 2px solid #f3d77a;
     border-radius: 8px;
 
-    font-family: 'GFS Didot', Georgia, serif;
-    font-size: 16px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 20px;
     font-weight: 700;
 
     cursor: pointer;
-
     transition: all 0.3s ease;
 }
-
 
 body:has(#welcome-text) button:hover {
     transform: translateY(-4px);
@@ -290,30 +290,38 @@ body:has(#welcome-text) button:hover {
         #fff0b3
     );
 
-    box-shadow:
-        0 0 15px rgba(212, 175, 55, 0.7);
+    box-shadow: 0 0 15px rgba(77, 63, 16, 0.7);
 }
 
 body:has(#welcome-text) button:last-of-type {
     position: fixed;
     right: 25px;
     bottom: 20px;
-
     width: 130px;
     margin: 0;
 }
+
+/* GUIDE PAGE BACKGROUND */
 
 body:has(a[href="/home"]) {
     position: relative;
     min-height: 100vh;
     isolation: isolate;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 22px;
+    align-content: start;
+
+    padding: 35px 4%;
 
     background-image:
         linear-gradient(
             rgba(14, 12, 12, 0.35),
             rgba(22, 20, 20, 0.6)
         ),
-        url("/static/HTML/image/guide.jpg");
+        url("./image/guide.jpg");
 
     background-position: center center;
     background-size: cover;
@@ -321,45 +329,172 @@ body:has(a[href="/home"]) {
     background-attachment: fixed;
 }
 
-body:has(a[href="/home"]) .container {
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: 12%;
-}
+/* GUIDE TITLE */
 
-body:has(a[href="/home"]) h1 {
+body:has(a[href="/home"]) h2 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
     text-align: center;
-    margin-bottom: 105px;
     color: var(--light-gold);
+    margin: 20px 0 45px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(40px, 5vw, 48px);
 }
 
-body:has(a[href="/home"]) h2,
-body:has(a[href="/home"]) h3,
-body:has(a[href="/home"]) p {
-    text-align: left; 
-    margin-left: 0;
-    margin-right: 15px;
+/* AGE REMINDER BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 2;
 }
 
+/* NAVIGATION BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* CHAPTERS BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(3) {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* ALL BOX HEADINGS */
+
+body:has(a[href="/home"]) h3 {
+    box-sizing: border-box;
+    height: 100px;
+    min-height: 100px;
+
+    margin: 0;
+    padding: 25px 15px 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: #c6a53a;
+
+    background: rgba(0, 0, 0, 0.40);
+    border: 2px solid rgba(212, 175, 55, 0.75);
+
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+
+}
+
+/* AGE REMINDER TEXT */
+
+body:has(a[href="/home"]) h3:nth-of-type(1) + p {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+/* NAVIGATION TEXT */
+
+body:has(a[href="/home"]) h3:nth-of-type(2) + p {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+/* CHAPTERS FIRST PARAGRAPH */
+
+body:has(a[href="/home"]) h3:nth-of-type(3) + p {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+/* CHAPTERS SECOND PARAGRAPH */
+
+body:has(a[href="/home"]) h3:nth-of-type(3) + p + p {
+    grid-column: 3;
+    grid-row: 4;
+}
+
+/* ALL BOX PARAGRAPHS */
+
 body:has(a[href="/home"]) p {
-    padding-left: 15px;
-    margin-bottom: 22px;
+    box-sizing: border-box;
+
+    margin: 0;
+    min-height: 150px;
+    padding: 15px 20px;
+
+    text-align: center;
+    color: #fff0cf;
     line-height: 1.8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(31, 14, 18, 0.40);
+
+    border-left: 2px solid rgba(212, 175, 55, 0.75);
+    border-right: 2px solid rgba(212, 175, 55, 0.75);
+
+    transition: all 0.4s ease;
 }
+
+/* BOTTOM OF FIRST BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(1) + p {
+    border-bottom: 2px solid rgba(212, 175, 55, 0.75);
+    border-radius: 0 0 12px 12px;
+}
+
+/* BOTTOM OF SECOND BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(2) + p {
+    border-bottom: 2px solid rgba(212, 175, 55, 0.75);
+    border-radius: 0 0 12px 12px;
+}
+
+/* BOTTOM OF THIRD BOX */
+
+body:has(a[href="/home"]) h3:nth-of-type(3) + p + p {
+    border-bottom: 2px solid rgba(212, 175, 55, 0.75);
+    border-radius: 0 0 12px 12px;
+}
+
+/* BOX HOVER EFFECT */
+
+body:has(a[href="/home"]) p:hover {
+    background: rgba(114, 103, 93, 0.55);
+    border-color: #f3d77a;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* BACK TO HOME BUTTON */
 
 body:has(a[href="/home"]) a {
+    grid-column: 1 / -1;
+    grid-row: 5;
+
+    justify-self: center;
+    align-self: start;
+
     display: inline-block;
+
     color: var(--light-gold);
     font-weight: bold;
     text-decoration: none;
+
     padding: 10px 18px;
+
     border: 1px solid var(--gold);
     border-radius: 8px;
+
     transition: 0.3s ease;
 }
 
 body:has(a[href="/home"]) a:hover {
-    background: var(--wine-red);
+    background: #791007;
     color: var(--white);
 }
 
@@ -380,7 +515,7 @@ body:has(.status-background-image) {
 
     background: #e4ced1;
     color: #d5c69c;
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     text-align: center;
     overflow-x: hidden;
 }
@@ -410,7 +545,7 @@ body:has(.status-background-image) h1 {
     color: #e6b73e;
     background: rgba(35, 3, 8, 0.82);
     border: 1px solid #c9a34a;
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: clamp(30px, 5vw, 45px);
     letter-spacing: 4px;
     text-align: center;
@@ -460,7 +595,7 @@ body:has(.status-background-image) button {
     color: #f5df9d;
     background: linear-gradient(135deg, #5b171d, #260b0e);
     border: 1px solid #c9a34a;
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 12px;
     letter-spacing: 1px;
     cursor: pointer;
@@ -486,6 +621,26 @@ body:has(#status-location) .container {
     font-weight: bold;
 }
 
+/* SLOW CINEMATIC BACKGROUND ZOOM */
+
+body:has(#player-name) {
+    background-size: 110% auto;
+    animation: backgroundZoom 40s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundZoom {
+    0% {
+        background-size: 100% auto;
+        background-position: center center;
+    }
+
+    100% {
+        background-size: 115% auto;
+        background-position: center center;
+    }
+}
+
+
 /*================================== 8. STATUS BUTTON ===========================*/
 .status-btn {
     position: fixed !important;
@@ -502,7 +657,7 @@ body:has(#status-location) .container {
     margin: 0 !important;
     padding: 12px 24px;
 
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -558,9 +713,11 @@ body:has(#ending-description) {
     overflow: hidden;
 
     color: #F5E6C4;
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     text-align: center;
 }
+
+/* BACKGROUND IMAGE */
 
 body:has(#ending-description) .result-background-image {
     position: fixed;
@@ -580,6 +737,8 @@ body:has(#ending-description)::before {
     content: none;
     display: none;
 }
+
+/* MAIN CONTAINER */
 
 body:has(#ending-description) .container {
     position: relative;
@@ -604,38 +763,44 @@ body:has(#ending-description) .container {
     overflow: hidden;
 }
 
+/* MAIN TITLE */
+
 body:has(#ending-description) h1 {
     margin: 0 0 12px;
 
     color: #420404;
 
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 42px;
     font-weight: 800;
     letter-spacing: 3px;
 }
+
+/* SECTION HEADINGS */
 
 body:has(#ending-description) h2 {
     margin: 10px 0;
 
     color: #aa7d0e;
 
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 22px;
     letter-spacing: 2px;
-
 }
+
+/* SUB HEADINGS */
 
 body:has(#ending-description) h3 {
     margin: 10px 0;
 
     color: #100c02;
 
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 18px;
     letter-spacing: 1.5px;
-
 }
+
+/* GENERAL PARAGRAPHS */
 
 body:has(#ending-description) p {
     margin: 7px 0;
@@ -643,10 +808,11 @@ body:has(#ending-description) p {
     color: #480808;
 
     font-size: 32px;
-    font-weight:bold;
+    font-weight: bold;
     line-height: 1.35;
-
 }
+
+/* TEAM CARDS */
 
 body:has(#ending-description) .team-card {
     width: 100%;
@@ -664,10 +830,10 @@ body:has(#ending-description) .team-card {
     color: #000000;
     font-size: 18px;
 
-
     box-shadow: none;
 }
 
+/* ENDING DESCRIPTION */
 
 body:has(#ending-description) #ending-description {
     margin: 10px auto;
@@ -677,11 +843,67 @@ body:has(#ending-description) #ending-description {
     line-height: 1.4;
 }
 
+/* TOTAL TRUST SCORE HEADING */
+
+body:has(#ending-description) h3 {
+    margin: 10px 0;
+
+    color: #100c02;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+}
+
+/* TWO TRUST SCORE BOXES - HORIZONTAL */
+
+body:has(#ending-description) h3 + p,
+body:has(#ending-description) h3 + p + p {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 220px;
+    height: 65px;
+
+    box-sizing: border-box;
+
+    margin: 8px;
+    padding: 12px 20px;
+
+    background: rgba(55, 45, 42, 0.3);
+
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    border-radius: 12px;
+
+    color: #480808;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+}
+
+/* TRUST BOX HOVER */
+
+body:has(#ending-description) h3 + p:hover,
+body:has(#ending-description) h3 + p + p:hover {
+    background: rgba(120, 75, 30, 0.65);
+
+    border-color: #f3d77a;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* TRUST NUMBERS */
+
 body:has(#ending-description) #total-trust-percent,
 body:has(#ending-description) #total-trust-score {
     color: #e0ae3b;
     font-weight: 700;
 }
+
+/* HORIZONTAL DIVIDERS */
 
 body:has(#ending-description) hr {
     width: 100%;
@@ -699,6 +921,8 @@ body:has(#ending-description) hr {
     );
 }
 
+/* RESULT BUTTONS */
+
 body:has(#ending-description) .result-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -710,6 +934,8 @@ body:has(#ending-description) .result-buttons {
 
     margin-top: 15px;
 }
+
+/* BUTTON DESIGN */
 
 body:has(#ending-description) .result-buttons button {
     min-width: 160px;
@@ -728,7 +954,7 @@ body:has(#ending-description) .result-buttons button {
     border: 2px solid #F1D995;
     border-radius: 9px;
 
-    font-family: 'GFS Didot', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -739,6 +965,8 @@ body:has(#ending-description) .result-buttons button {
 
     transition: all 0.25s ease;
 }
+
+/* BUTTON HOVER */
 
 body:has(#ending-description) .result-buttons button:hover {
     background: linear-gradient(
@@ -752,6 +980,7 @@ body:has(#ending-description) .result-buttons button:hover {
         0 9px 22px rgba(0, 0, 0, 0.7),
         0 0 18px rgba(231, 203, 130, 0.5);
 }
+
 /*================================== 10. CHAPTER PAGES 1, 2 & 3 ===========================*/
 
 body:has(#chapter1-container),
@@ -767,20 +996,40 @@ body:has(#chapter3-container) {
 body:has(#chapter1-container) .chapter-bg-video {
     display: none;
     position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
     object-fit: cover;
     object-position: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     z-index: 0;
     pointer-events: none;
 }
-
-body:has(#chapter1-container .story-step[data-step="1"][style*="display: block"]) .chapter-bg-video,
-body:has(#chapter1-container .story-step[data-step="1"][style*="display: flex"]) .chapter-bg-video {
-    display: block;
+/* CHAPTER 1 VIDEO */
+body:has(#chapter1-container) .chapter-bg-video {
+    display: none !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    z-index: 0 !important;
 }
 
+/* SHOW VIDEO ONLY ON STEP 1 */
+body:has(#chapter1-container .story-step[data-step="1"][style*="display: block"]) .chapter-bg-video {
+    display: block !important;
+}
 body:has(#chapter3-container) .chapter3-bg-video {
     display: none;
     position: fixed;
@@ -852,9 +1101,9 @@ body:has(#chapter2-container) .story-step[data-step="1"] h2 {
 }
 
 body:has(#chapter2-container) .story-step[data-step="1"] .next-step-btn {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+    display: block;
+    visibility: visible;
+    opacity: 1;
     margin: 10px auto;
 }
 
@@ -885,7 +1134,7 @@ body:has(#chapter3-container) .story-step {
     width: 100%;
     box-sizing: border-box;
     margin: 0;
-    padding: 70px 25px;
+    padding: 110px 50px 30px;
 
     flex-direction: column;
     align-items: center;
@@ -897,14 +1146,14 @@ body:has(#chapter3-container) .story-step {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-attachment: scroll;
 
     border: none;
     border-radius: 0;
     box-shadow: none;
 
     overflow: hidden;
-    animation: none;
+    isolation: isolate;
 }
 
 body:has(#chapter1-container) .story-step[style*="display: block"],
@@ -961,7 +1210,7 @@ body:has(#chapter3-container) .story-step[data-step="1"] h2 {
 
     color: #f5d477;
 
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: clamp(30px, 5vw, 55px);
     font-weight: 700;
 
@@ -986,15 +1235,15 @@ body:has(#chapter3-container) .story-step[data-step="1"] .next-step-btn {
         135deg,
         #f9e29a,
         #d4af37,
-        #98701c
+        #715f04
     );
 
-    color: #260d12;
+    color: #1a0b0e;
 
     border: 2px solid #f5d477;
     border-radius: 8px;
 
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 18px;
     font-weight: 800;
     letter-spacing: 3px;
@@ -1018,7 +1267,7 @@ body:has(#chapter3-container) .story-step[data-step="1"] .next-step-btn:hover {
     box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
 }
 /*================================== 11. CHAPTER BACKGROUND IMAGES ===========================*/
-@keyframes chapterImangeZoom {
+@keyframes chapterImageZoom {
     0% {
         background-size: 100% 100%, 100% 100%;
         background-position: center center;
@@ -1032,13 +1281,53 @@ body:has(#chapter3-container) .story-step[data-step="1"] .next-step-btn:hover {
         background-position: center center;
     }
 }
+@keyframes chapterClouds {
+    0% {
+        background-position: -120% 50%, 120% 65%;
+        opacity: 0.25;
+    }
+    50% {
+        background-position: 0% 45%, 0% 55%;
+        opacity: 0.55;
+    }
+    100% {
+        background-position: 120% 50%, -120% 65%;
+        opacity: 0.3;
+    }
+}
+ /* Chapter 1 */
+body:has(#chapter1-container) .story-step[data-step="2"]::after,
+body:has(#chapter1-container) .story-step[data-step="4"]::after,
+body:has(#chapter1-container) .story-step[data-step="6"]::after,
+
+/* Chapter 2 */
+body:has(#chapter2-container) .story-step[data-step="2"]::after,
+
+/* Chapter 3 */
+body:has(#chapter3-container) .story-step[data-step="2"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+
+    background-image:
+        radial-gradient(ellipse at center, rgba(220, 225, 230, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse at center, rgba(235, 235, 240, 0.18) 0%, transparent 70%);
+
+    background-size: 65% 45%, 75% 55%;
+    background-repeat: no-repeat;
+    background-position: -120% 50%, 120% 65%;
+
+    animation: chapterClouds 35s linear infinite;
+}
 body:has(#chapter1-container) .story-step[data-step="2"] {
     background-image:
         linear-gradient(
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/handmountain1.png");
+        url("./image/handmountain1.png");
     
     animation: chapterImageZoom 18s ease-in-out infinite alternate;
 }
@@ -1049,7 +1338,7 @@ body:has(#chapter1-container) .story-step[data-step="3"] {
             rgba(10, 5, 9, 0.38),
             rgba(15, 5, 10, 0.75)
         ),
-        url("/static/HTML/image/godd.png");
+        url("./image/godd.png");
 }
 
 body:has(#chapter1-container) .story-step[data-step="4"] {
@@ -1058,7 +1347,7 @@ body:has(#chapter1-container) .story-step[data-step="4"] {
             rgba(10, 5, 9, 0.32),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/peachh.png");
+        url("./image/peachh.png");
 }
 
 body:has(#chapter1-container) .story-step[data-step="5"] {
@@ -1067,7 +1356,7 @@ body:has(#chapter1-container) .story-step[data-step="5"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.75)
         ),
-        url("/static/HTML/image/trapped%20monkey.png");
+        url("./image/trapped%20monkey.png");
 }
 
 body:has(#chapter1-container) .story-step[data-step="6a"] {
@@ -1076,7 +1365,7 @@ body:has(#chapter1-container) .story-step[data-step="6a"] {
             rgba(10, 5, 9, 0.38),
             rgba(15, 5, 10, 0.76)
         ),
-        url("/static/HTML/image/angry%20monkey.png");
+        url("./image/angry%20monkey.png");
 }
 
 body:has(#chapter1-container) .story-step[data-step="6b"] {
@@ -1085,7 +1374,7 @@ body:has(#chapter1-container) .story-step[data-step="6b"] {
             rgba(10, 5, 9, 0.45),
             rgba(15, 5, 10, 0.82)
         ),
-        url("/static/HTML/image/dialogwukong.png");
+        url("./image/dialogwukong.png");
 }
 
 body:has(#chapter2-container) .story-step[data-step="2"] {
@@ -1094,7 +1383,16 @@ body:has(#chapter2-container) .story-step[data-step="2"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/gao.png");
+        url("./image/gao.png");
+}
+
+body:has(#chapter2-container) .story-step[data-step="3"] {
+    background-image:
+        linear-gradient(
+            rgba(10, 5, 9, 0.32),
+            rgba(15, 5, 10, 0.72)
+        ),
+        url("./image/villageimgage.jpeg");
 }
 
 body:has(#chapter2-container) .story-step[data-step="4"] {
@@ -1103,7 +1401,7 @@ body:has(#chapter2-container) .story-step[data-step="4"] {
             rgba(10, 5, 9, 0.32),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/steaming_bun.png");
+        url("./image/steaming_bun.png");
 }
 body:has(#chapter2-container) .story-step[data-step="5"] {
     background-image:
@@ -1111,7 +1409,7 @@ body:has(#chapter2-container) .story-step[data-step="5"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.75)
         ),
-        url("/static/HTML/image/meet_bajay.png");
+        url("./image/meet_bajay.png");
 }
 body:has(#chapter2-container) .story-step[data-step="6a"] {
     background-image:
@@ -1119,7 +1417,7 @@ body:has(#chapter2-container) .story-step[data-step="6a"] {
             rgba(10, 5, 9, 0.38),
             rgba(15, 5, 10, 0.76)
         ),
-        url("/static/HTML/image/angry%20bajay.png");
+        url("./image/angry%20bajay.png");
 }
 body:has(#chapter2-container) .story-step[data-step="6b"] {
     background-image:
@@ -1127,7 +1425,7 @@ body:has(#chapter2-container) .story-step[data-step="6b"] {
             rgba(10, 5, 9, 0.45),
             rgba(15, 5, 10, 0.82)
         ),
-        url("/static/HTML/image/bajayyyy.png");
+        url("./image/bajayyyy.png");
 }
 body:has(#chapter3-container) .story-step[data-step="2"] {
     background-image:
@@ -1135,7 +1433,15 @@ body:has(#chapter3-container) .story-step[data-step="2"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/flowing_sand_river.png");
+        url("./image/flowing_sand_river.png");
+}
+body:has(#chapter3-container) .story-step[data-step="3"] {
+    background-image:
+        linear-gradient(
+            rgba(10, 5, 9, 0.32),
+            rgba(15, 5, 10, 0.72)
+        ),
+        url("./image/cp3extra.png");
 }
 body:has(#chapter3-container) .story-step[data-step="4"] {
     background-image:
@@ -1143,7 +1449,7 @@ body:has(#chapter3-container) .story-step[data-step="4"] {
             rgba(10, 5, 9, 0.32),
             rgba(15, 5, 10, 0.72)
         ),
-        url("/static/HTML/image/c3item.png");
+        url("./image/c3item.png");
 }
 body:has(#chapter3-container) .story-step[data-step="5"] {
     background-image:
@@ -1151,7 +1457,7 @@ body:has(#chapter3-container) .story-step[data-step="5"] {
             rgba(10, 5, 9, 0.35),
             rgba(15, 5, 10, 0.75)
         ),
-        url("/static/HTML/image/sandytalk.png");
+        url("./image/sandytalk.png");
 }
 body:has(#chapter3-container) .story-step[data-step="6a"] {
     background-image:
@@ -1159,7 +1465,7 @@ body:has(#chapter3-container) .story-step[data-step="6a"] {
             rgba(10, 5, 9, 0.38),
             rgba(15, 5, 10, 0.76)
         ),
-        url("/Static/HTML/image/angrysandy.png");
+        url("./image/angrysandy.png");
 }
 body:has(#chapter3-container) .story-step[data-step="6b"] {
     background-image:
@@ -1167,7 +1473,7 @@ body:has(#chapter3-container) .story-step[data-step="6b"] {
             rgba(10, 5, 9, 0.45),
             rgba(15, 5, 10, 0.82)
         ),
-        url("/static/HTML/image/c3sandy.png");
+        url("./image/c3sandy.png");
 }
 
 /* =========================================== COMMON STORY HEADINGS ============================== */
@@ -1189,7 +1495,7 @@ body:has(#chapter3-container) .story-step h4 {
 
     color: #f5d477;
 
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-weight: 700;
 
     text-align: center;
@@ -1245,7 +1551,7 @@ body:has(#chapter1-container) .story-step strong,
 body:has(#chapter2-container) .story-step strong,
 body:has(#chapter3-container) .story-step strong {
     color: #f5d477;
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     letter-spacing: 1px;
 }
 
@@ -1279,17 +1585,17 @@ body:has(#chapter3-container) .story-step button {
     margin: 10px;
 
     background: linear-gradient(
-        135deg,
-        rgba(107, 16, 27, 0.96),
-        rgba(55, 8, 18, 0.98)
-    );
+    135deg,
+    rgba(78, 14, 19, 0.90),
+    rgba(53, 13, 23, 0.90)
+);
 
-    color: #f5d477;
+    color: #bd9f51;
 
     border: 1px solid #c9a449;
     border-radius: 9px;
 
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 15px;
     font-weight: 700;
 
@@ -1308,11 +1614,11 @@ body:has(#chapter3-container) .story-step button {
 body:has(#chapter1-container) .story-step button:hover,
 body:has(#chapter2-container) .story-step button:hover,
 body:has(#chapter3-container) .story-step button:hover {
-    background: linear-gradient(135deg, #a51f32, #650f20);
-    color: #fff0b0;
+    background: linear-gradient(135deg, #7b0818, #a10625);
+    color: #f4cb28;
     border-color: #f5d477;
     transform: translateY(-3px);
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+    box-shadow: 0 0 20px rgba(245, 203, 77, 0.35);
 }
 
 body:has(#chapter1-container) .story-step button:active,
@@ -1344,7 +1650,7 @@ body:has(#chapter3-container) .story-step .status-btn {
 
     background: linear-gradient(135deg, #e9c75f, #ad8125);
 
-    color: #260d12;
+    color: #291116;
 
     border: 1px solid #ffe6a0;
     border-radius: 8px;
@@ -1403,7 +1709,7 @@ body:has(#chapter3-container) .story-step[data-step="6a"] p {
     max-width: 600px;
     padding: 30px;
 
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 28px;
 
     color: #ffcf91;
@@ -1422,7 +1728,7 @@ body:has(#chapter3-container) .story-step[data-step="6b"] p {
     max-width: 850px;
     padding: 24px;
 
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 23px;
 
     color: #ffe6ad;
@@ -1443,12 +1749,13 @@ body:has(#chapter3-container) .story-step[data-step="6b"] .next-step-btn {
 
     text-align: left;
     font-size: 15px;
+    font-family: 'Lora', Georgia, serif;
     line-height: 1.8;
 
     background: linear-gradient(
         135deg,
-        rgba(67, 26, 11, 0.97),
-        rgba(124, 5, 5, 0.98)
+        rgba(37, 10, 10, 0.70),
+        rgba(63, 15, 15, 0.70)
     );
 
     border: 1px solid rgba(212, 175, 55, 0.55);
@@ -1457,7 +1764,7 @@ body:has(#chapter3-container) .story-step[data-step="6b"] .next-step-btn {
 body:has(#chapter1-container) .story-step[data-step="6b"] .next-step-btn:hover,
 body:has(#chapter2-container) .story-step[data-step="6b"] .next-step-btn:hover,
 body:has(#chapter3-container) .story-step[data-step="6b"] .next-step-btn:hover {
-    background: linear-gradient(135deg, #110104, #ddac26);
+    background: linear-gradient(135deg, #850c22, #2b0404);
     border-color: #f5d477;
 }
 /* ========================================= 14. ENDING PAGE ========================================== */
@@ -1470,7 +1777,7 @@ body:has(#chapter3-container) .story-step[data-step^="7"] {
             rgba(12, 4, 9, 0.58),
             rgba(15, 5, 10, 0.84)
         ),
-        url("/static/HTML/image/background.png");
+        url("./image/background.png");
 
     background-position: center;
     background-size: cover;
@@ -1498,7 +1805,7 @@ body:has(#chapter3-container) .story-step[data-step^="7"] p {
     color: #fff0cf;
 
     border: 1px solid rgba(212, 175, 55, 0.55);
-    background: rgba(20, 7, 12, 0.82);
+    background: rgba(33, 13, 21, 0.70);
 }
 
 /* TRUST SCORE */
@@ -1507,7 +1814,7 @@ body:has(#chapter1-container) .story-step[data-step^="7"] p:first-of-type,
 body:has(#chapter2-container) .story-step[data-step^="7"] p:first-of-type,
 body:has(#chapter3-container) .story-step[data-step^="7"] p:first-of-type {
     color: #f5d477;
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-weight: 700;
 }
 
@@ -1530,7 +1837,7 @@ body:has(#chapter3-container) .story-step[data-step^="7"] button {
     color: #250d12;
     border: 2px solid #f5d477;
 
-    font-family: 'Cinzel', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
     font-size: 17px;
     font-weight: 800;
     letter-spacing: 2px;

@@ -21,7 +21,7 @@ const gameState = {
 // Save game state to sessionStorage
 function saveGameState() {
   sessionStorage.setItem("journeyGameState", JSON.stringify(gameState));
-}//sessionStorage can only store data in the form of strings. So need JSON.stringify(gameState)
+}//sessionStorage can only store data in the form of strings. So need JSON.stringify(gameState), convert gameState into a JSON string.
 
 // Reset game state for a new game(used for play again and start a new game)
 //Call this function when the player clicks "Start Game" or "Play Again."
@@ -68,9 +68,8 @@ function loadGameState() {
 }
 
 // 3. Game Initialization
-// Load saved game data when the page loads
-loadGameState();//Check for the existence of a previous game state in the browser.
-
+// Restore game state from sessionStorage when the page loads.
+loadGameState();
 // Update location when entering Chapter 1-3
 const currentPath = window.location.pathname;//The path within the current page URL.
 
@@ -126,7 +125,6 @@ async function handleInfoSubmit() {
   }catch (error){
     alert("Failed to connect to the server.");
   }
-  
 }
 
 // Bind the OK button to player information validation.
@@ -184,7 +182,7 @@ if (resumeGameBtn) {
       ];
 
       for (const key of stepKeys) {
-        if (data[key] !== null) {
+        if (data[key] !== null) {//If the retrieved chapter step count is not null
           sessionStorage.setItem(key, data[key]);
         } else {
           sessionStorage.removeItem(key);// Remove old progress that does not belong to this saved game(but stored in the sessionStorage).
@@ -215,7 +213,7 @@ function setupChapterSteps(containerId, storageKey) {
       if (step.dataset.step === targetStep) {// Display the matching story step
         step.style.display = "block";
 
-        const mentee = step.dataset.mentee;// Read the mentee name from HTML, only exist in 7a,7b,7c,
+        const mentee = step.dataset.mentee;// Read the mentee name from HTML, only exist in 7a,7b,7c, if this data attribute exists, means he must be recruited.
         const trust = step.dataset.trust;//only exist in 7a,7b,7c,7d
 
         if (trust !== undefined) {// Update the trust score if the step has a data-trust attribute
@@ -252,7 +250,7 @@ function setupChapterSteps(containerId, storageKey) {
       return;
     }
     // Read the item from the clicked button
-    const item = btn.dataset.item;
+    const item = btn.dataset.item;// if item exists, means you choose pick it. Because only this button have this attribute.
     if (item && !gameState.inventory.includes(item)) {//The item exists, but is not yet in the inventory; this prevents duplicate pickups.
       gameState.inventory.push(item);
       saveGameState();
@@ -284,7 +282,7 @@ setupChapterSteps("#chapter3-container", "chapter3CurrentStep");
 document.addEventListener("click", function (event) {
 
     if (event.target.closest(".chapter2-btn")) {
-        sessionStorage.removeItem("chapter1CurrentStep");
+        sessionStorage.removeItem("chapter1CurrentStep");// Clear the story progress of the completed chapter
         sessionStorage.setItem("chapter2CurrentStep", "1");
         window.location.href = "/chapter-2";
 
@@ -300,7 +298,6 @@ document.addEventListener("click", function (event) {
         sessionStorage.removeItem("chapter3CurrentStep");
         window.location.href = "/game_result";
     }
-
 });
 
 // 7. Status Page
@@ -440,3 +437,80 @@ document.addEventListener("click", function(event){
     window.location.href = "/home";
   }
 })
+
+
+// Background Music (BGM)
+;(function initGameBGM() {
+
+    const BGM_SRC = "/static/audio/bgm.mp3";
+    const DEFAULT_VOLUME = 0.25;
+    const path = window.location.pathname;
+
+    const isHomePage = path === "/" || path.endsWith("index.html");
+
+    // Reset music when entering the home page
+    if (isHomePage) {
+        sessionStorage.removeItem("bgm_playing");
+        sessionStorage.removeItem("bgm_time");
+    }
+
+    // Create background audio
+    const bgm = new Audio(BGM_SRC);
+    bgm.loop = true;
+    bgm.volume = DEFAULT_VOLUME;
+
+    // Restore previous playback position
+    const savedTime = parseFloat(
+        sessionStorage.getItem("bgm_time") || "0"
+    );
+
+    if (!isNaN(savedTime) && savedTime > 0) {
+        bgm.currentTime = savedTime;
+    }
+
+    // Save playback position
+    function saveBGMTime() {
+        if (!bgm.paused) {
+            sessionStorage.setItem(
+                "bgm_time",
+                String(bgm.currentTime)
+            );
+        }
+    }
+
+    setInterval(saveBGMTime, 500);
+
+    window.addEventListener("pagehide", saveBGMTime);
+
+    // Start playing music
+    function startBGM() {
+        sessionStorage.setItem("bgm_playing", "true");
+
+        bgm.play().catch(() => {
+            document.addEventListener("click", () => {
+                bgm.play().catch(console.warn);
+            }, { once: true });
+        });
+    }
+
+    // Resume music on other game pages
+    if (sessionStorage.getItem("bgm_playing") === "true") {
+        startBGM();
+    }
+
+    // Connect music to the Start Game button
+    function bindStartButton() {
+        const startBtn = document.getElementById("start-game-btn");
+
+        if (startBtn) {
+            startBtn.addEventListener("click", startBGM);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindStartButton);
+    } else {
+        bindStartButton();
+    }
+
+})();
